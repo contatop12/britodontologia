@@ -339,7 +339,7 @@ function initForms(): void {
       const wa = `https://wa.me/${number}?text=${encodeURIComponent(msg)}`;
       window.open(wa, "_blank", "noopener");
 
-      const payload = { ...data, origem: location.href, elapsed: Date.now() - startedAt };
+      const payload = { ...data, origem: location.href, pagina: location.pathname, ...getAttribution(), elapsed: Date.now() - startedAt };
       delete (payload as Record<string, unknown>).website;
       fetch(form.action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload), keepalive: true }).catch(() => {});
       track("generate_lead", { unit: data.unidade, service: data.servico });
@@ -436,7 +436,41 @@ function initGtm(): void {
   setTimeout(load, 4500);
 }
 
+/* ---------------- Attribution (UTMs, click ids, landing, referrer) ---------------- */
+const ATTR_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "gbraid", "wbraid"];
+const ATTR_STORE = "p12_attr";
+
+function captureAttribution(): void {
+  try {
+    const p = new URLSearchParams(location.search);
+    const utm: Record<string, string> = {};
+    for (const k of ATTR_KEYS) {
+      const v = p.get(k);
+      if (v) utm[k] = v.slice(0, 200);
+    }
+    const ref = document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer.slice(0, 300) : "";
+    if (Object.keys(utm).length) {
+      localStorage.setItem(ATTR_STORE, JSON.stringify({ utm, landing: (location.pathname + location.search).slice(0, 300), referrer: ref, ts: Date.now() }));
+    } else if (ref && !localStorage.getItem(ATTR_STORE)) {
+      localStorage.setItem(ATTR_STORE, JSON.stringify({ utm: {}, landing: location.pathname.slice(0, 300), referrer: ref, ts: Date.now() }));
+    }
+  } catch {
+    /* storage blocked: ignore */
+  }
+}
+
+function getAttribution(): { utm: Record<string, string>; landing: string; referrer: string } {
+  try {
+    const a = JSON.parse(localStorage.getItem(ATTR_STORE) || "null");
+    if (a && Date.now() - a.ts < 90 * 864e5) return { utm: a.utm || {}, landing: a.landing || "", referrer: a.referrer || "" };
+  } catch {
+    /* ignore */
+  }
+  return { utm: {}, landing: "", referrer: "" };
+}
+
 function boot(): void {
+  captureAttribution();
   initHeader();
   initDrawer();
   initReveal();
