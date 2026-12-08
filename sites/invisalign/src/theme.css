@@ -135,6 +135,19 @@ svg.mandala {
   background: #fff;
 }
 
+/* Header: the "| Invisalign" tag and the longer CTA need room next to the
+   logo, so each waits for the width where it fits on one line. */
+@media (max-width: 479.98px) {
+  .brand-sub {
+    display: none;
+  }
+}
+@media (min-width: 560px) and (max-width: 699.98px) {
+  .header-cta {
+    display: none;
+  }
+}
+
 /* ==========================================================================
    Clear: hero + história conduzida pela rolagem com o alinhador em 3D
    ========================================================================== */

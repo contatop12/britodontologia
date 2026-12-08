@@ -196,7 +196,7 @@ html.lock .site-header {
   flex: none;
 }
 .brand-logo img {
-  height: 46px;
+  height: clamp(46px, 16vw, 54px);
   width: auto;
   background: none;
 }
@@ -326,6 +326,7 @@ html.lock .site-header {
 }
 .header-cta {
   display: none;
+  white-space: nowrap;
 }
 .menu-toggle {
   display: inline-grid;
@@ -390,9 +391,13 @@ html.lock .site-header {
   justify-content: space-between;
   align-items: center;
 }
-.drawer-title {
-  font-family: var(--f-display);
-  font-size: 1.5rem;
+.drawer-brand {
+  display: block;
+}
+.drawer-logo img {
+  height: 48px;
+  width: auto;
+  background: none;
 }
 .drawer-nav {
   list-style: none;

@@ -45,7 +45,9 @@ function drawerNav(items: NavItem[], current: string): string {
 }
 
 function header(site: SiteDef, page: PageDef, ctaHref: string): string {
-  const logo = picture("brito-odontologia-logo-horizontal", { alt: "Brito Odontologia", sizes: "(min-width: 1060px) 232px, 190px", max: 960, priority: true, className: "brand-logo" });
+  const logoOpts = { alt: "Brito Odontologia", sizes: "(min-width: 1060px) 232px, 223px", max: 960 };
+  const logo = picture("brito-odontologia-logo-horizontal", { ...logoOpts, priority: true, className: "brand-logo" });
+  const drawerLogo = picture("brito-odontologia-logo-horizontal", { ...logoOpts, className: "drawer-logo" });
   return html`<header class="site-header" data-header>
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(site.name)}, página inicial">${logo}${site.id === "invisalign" ? '<span class="brand-sub">Invisalign</span>' : ""}</a>
@@ -58,7 +60,7 @@ function header(site: SiteDef, page: PageDef, ctaHref: string): string {
 </header>
 <div class="drawer" id="drawer" data-drawer hidden>
   <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
-    <div class="drawer-top"><span class="drawer-title">Menu</span><button type="button" class="round-btn" data-menu-close aria-label="Fechar menu">${icon("x")}</button></div>
+    <div class="drawer-top"><a class="drawer-brand" href="/" aria-label="${esc(site.name)}, página inicial">${drawerLogo}</a><button type="button" class="round-btn" data-menu-close aria-label="Fechar menu">${icon("x")}</button></div>
     <ul class="drawer-nav">${drawerNav(site.nav, page.path)}</ul>
     <div class="drawer-units">${UNIT_LIST.map((u) => `<a class="drawer-unit" href="${esc(waLink(u, site.waText?.(u)))}" target="_blank" rel="noopener" data-track="whatsapp_${u.id}">${icon("whatsapp")}<span><strong>${esc(u.city)}</strong><small>${esc(u.phone)}</small></span></a>`).join("")}</div>
   </div>
