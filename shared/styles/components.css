@@ -196,9 +196,14 @@ html.lock .site-header {
   flex: none;
 }
 .brand-logo img {
-  width: 76px;
-  height: auto;
+  height: 46px;
+  width: auto;
   background: none;
+}
+@media (min-width: 1060px) {
+  .brand-logo img {
+    height: 56px;
+  }
 }
 .brand-sub {
   font-family: var(--f-display);

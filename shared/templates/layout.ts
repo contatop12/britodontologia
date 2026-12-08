@@ -45,7 +45,7 @@ function drawerNav(items: NavItem[], current: string): string {
 }
 
 function header(site: SiteDef, page: PageDef, ctaHref: string): string {
-  const logo = picture("brito-odontologia-logo-transparente", { alt: "Brito Odontologia", sizes: "84px", max: 360, priority: true, className: "brand-logo" });
+  const logo = picture("brito-odontologia-logo-horizontal", { alt: "Brito Odontologia", sizes: "(min-width: 1060px) 232px, 190px", max: 960, priority: true, className: "brand-logo" });
   return html`<header class="site-header" data-header>
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="${esc(site.name)}, página inicial">${logo}${site.id === "invisalign" ? '<span class="brand-sub">Invisalign</span>' : ""}</a>
