@@ -1,28 +1,36 @@
 /** JSON-LD builders (schema.org) for SEO / AEO / GEO. */
-import { BRAND, DOCTOR, MAIN_ORIGIN, INVISALIGN_ORIGIN, UNITS, UNIT_LIST, type Unit } from "../data/business.ts";
+import { BRAND, DOCTOR, MAIN_ORIGIN, UNITS, UNIT_LIST, type Unit } from "../data/business.ts";
+import { imgUrl } from "./images.ts";
 import type { Faq } from "../data/content.ts";
 import type { Crumb } from "./components.ts";
 
-export const ORG_ID = `${MAIN_ORIGIN}/#organization`;
-export const PERSON_ID = `${MAIN_ORIGIN}/#dra-suzi-brito`;
-export const unitId = (u: Unit) => `${MAIN_ORIGIN}/${u.citySlug}/#dentist`;
+let ORIGIN = MAIN_ORIGIN;
+let unitPath = (u: Unit) => `/${u.citySlug}/`;
+/** Points every entity id, url and image at the site being built, so each site's JSON-LD stays self-contained. */
+export function setSchemaOrigin(origin: string, path: (u: Unit) => string): void {
+  ORIGIN = origin;
+  unitPath = path;
+}
+export const orgId = () => `${ORIGIN}/#organization`;
+export const personId = () => `${ORIGIN}/#dra-suzi-brito`;
+export const unitId = (u: Unit) => `${ORIGIN}${unitPath(u)}#dentist`;
 
 type J = Record<string, unknown>;
 
 export function organization(): J {
   return {
     "@type": ["MedicalOrganization", "Organization"],
-    "@id": ORG_ID,
+    "@id": orgId(),
     name: BRAND.name,
-    url: `${MAIN_ORIGIN}/`,
-    logo: { "@type": "ImageObject", url: `${MAIN_ORIGIN}/img/brito-odontologia-logo-693.webp`, width: 693, height: 693 },
+    url: `${ORIGIN}/`,
+    logo: { "@type": "ImageObject", url: `${ORIGIN}${imgUrl("brito-odontologia-logo", 693)}`, width: 693, height: 693 },
     email: BRAND.email,
     description:
       "Clínica odontológica com mais de 20 anos de experiência no Sul de Minas Gerais, com unidades em Varginha e Poços de Caldas. Implantes, próteses, aparelhos, alinhadores invisíveis, Invisalign e clínica geral.",
     medicalSpecialty: "Dentistry",
-    founder: { "@id": PERSON_ID },
+    founder: { "@id": personId() },
     subOrganization: UNIT_LIST.map((u) => ({ "@id": unitId(u) })),
-    sameAs: [BRAND.facebook, BRAND.youtube, UNITS.varginha.instagram, UNITS.pocos.instagram, INVISALIGN_ORIGIN + "/"],
+    sameAs: [BRAND.facebook, BRAND.youtube, UNITS.varginha.instagram, UNITS.pocos.instagram],
     areaServed: [
       { "@type": "City", name: "Varginha" },
       { "@type": "City", name: "Poços de Caldas" },
@@ -35,12 +43,12 @@ export function organization(): J {
 export function person(): J {
   return {
     "@type": "Person",
-    "@id": PERSON_ID,
+    "@id": personId(),
     name: "Suzi Brito",
     honorificPrefix: "Dra.",
     jobTitle: "Cirurgiã-dentista, responsável técnica",
-    worksFor: { "@id": ORG_ID },
-    image: `${MAIN_ORIGIN}/img/dra-suzi-brito-clinica-1012.webp`,
+    worksFor: { "@id": orgId() },
+    image: `${ORIGIN}${imgUrl("dra-suzi-brito-clinica", 1012)}`,
     identifier: { "@type": "PropertyValue", propertyID: "CRO-MG", value: DOCTOR.croNumber },
     knowsLanguage: "pt-BR",
   };
@@ -51,8 +59,8 @@ export function dentist(u: Unit): J {
     "@type": "Dentist",
     "@id": unitId(u),
     name: u.name,
-    url: `${MAIN_ORIGIN}/${u.citySlug}/`,
-    image: `${MAIN_ORIGIN}/img/${u.image}-1280.webp`,
+    url: `${ORIGIN}${unitPath(u)}`,
+    image: `${ORIGIN}${imgUrl(u.image, 1280)}`,
     telephone: u.phone.replace(/\D/g, "").replace(/^(\d{2})(\d{4})(\d{4})$/, "+55 $1 $2-$3"),
     email: BRAND.email,
     address: {
@@ -66,8 +74,8 @@ export function dentist(u: Unit): J {
     geo: { "@type": "GeoCoordinates", latitude: u.geo.lat, longitude: u.geo.lng },
     hasMap: u.mapsUrl,
     openingHoursSpecification: u.hours.map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
-    parentOrganization: { "@id": ORG_ID },
-    employee: { "@id": PERSON_ID },
+    parentOrganization: { "@id": orgId() },
+    employee: { "@id": personId() },
     sameAs: [u.instagram, BRAND.facebook],
     areaServed: { "@type": "City", name: u.city },
     medicalSpecialty: "Dentistry",
@@ -78,7 +86,7 @@ export function dentist(u: Unit): J {
 }
 
 export function website(origin: string, name: string): J {
-  return { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name, inLanguage: "pt-BR", publisher: { "@id": ORG_ID } };
+  return { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name, inLanguage: "pt-BR", publisher: { "@id": orgId() } };
 }
 
 export function breadcrumbList(origin: string, crumbs: Crumb[]): J {
@@ -104,7 +112,7 @@ export function service(origin: string, path: string, name: string, description:
     name,
     description,
     serviceType: name,
-    provider: u ? { "@id": unitId(u) } : { "@id": ORG_ID },
+    provider: u ? { "@id": unitId(u) } : { "@id": orgId() },
     areaServed: u ? { "@type": "City", name: u.city } : UNIT_LIST.map((x) => ({ "@type": "City", name: x.city })),
     url: `${origin}${path}`,
     ...extra,

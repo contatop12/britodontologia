@@ -2,7 +2,7 @@ import { html, esc } from "../../../shared/templates/html.ts";
 import { btn, waBtn, hero, pageHero, unitCards, pillars, doctorBand, testimonials, reviews, faq, contact, unitInfo, specialties, mosaic, facts, unitFacts, head, smileStrip } from "../../../shared/templates/components.ts";
 import { treatmentsIndex, serviceCards, benefits, split, cases, types, mvv, band } from "../../../shared/templates/blocks.ts";
 import { icon } from "../../../shared/templates/icons.ts";
-import { MAIN_ORIGIN, INVISALIGN_ORIGIN, UNITS, UNIT_LIST, BRAND, DOCTOR, type Unit } from "../../../shared/data/business.ts";
+import { MAIN_ORIGIN, UNITS, UNIT_LIST, BRAND, DOCTOR, type Unit } from "../../../shared/data/business.ts";
 import { TESTIMONIALS, REVIEWS, SPECIALTIES, FAQ_IMPLANTES, FAQ_APARELHOS, FAQ_GERAL, PILLARS } from "../../../shared/data/content.ts";
 import { privacyHtml, termsHtml } from "../../../shared/data/legal.ts";
 import { faqPage, service } from "../../../shared/templates/schema.ts";
@@ -17,7 +17,6 @@ const path = {
   implantes: (u: Unit) => `/implantes-e-proteses-${u.citySlug}/`,
   aparelhos: (u: Unit) => `/aparelhos-e-alinhadores-em-${u.citySlug}/`,
   outros: (u: Unit) => `/outros-servicos-${u.citySlug}/`,
-  invisalign: (u: Unit) => `${INVISALIGN_ORIGIN}/${u.citySlug}-invisalign/`,
 };
 
 const unitHrefs = { varginha: path.unit(UNITS.varginha), pocos: path.unit(UNITS.pocos) };
@@ -54,7 +53,6 @@ ${treatmentsIndex(
   [
     { title: "Implantes e próteses", text: "Recupere a mastigação e o sorriso com implantes e próteses dentárias de alta qualidade, incluindo prótese protocolo.", image: "servico-implantes-e-proteses", alt: "Paciente sorrindo ao lado de um modelo de implante dentário", links: UNIT_LIST.map((u) => ({ label: u.city, href: path.implantes(u) })) },
     { title: "Aparelhos e alinhadores", text: "Alinhe os dentes e melhore a mordida com aparelhos tradicionais ou alinhadores invisíveis, para todas as idades.", image: "servico-aparelhos-e-alinhadores", alt: "Jovem sorrindo ao lado de um modelo com aparelho ortodôntico", links: UNIT_LIST.map((u) => ({ label: u.city, href: path.aparelhos(u) })) },
-    { title: "Invisalign", text: "O alinhador transparente mais avançado do mundo, com planejamento digital 3D e acompanhamento da Dra. Suzi Brito.", image: "invisalign-paciente-4", alt: "Paciente com o kit Invisalign ao lado da Dra. Suzi Brito", links: [{ label: "Conhecer o Invisalign", href: `${INVISALIGN_ORIGIN}/`, external: true }] },
     { title: "Outras especialidades", text: "Limpeza e prevenção, tratamento de cáries e gengivas, clareamento, canal, cirurgia oral, facetas e emergências.", image: "servico-outras-especialidades", alt: "Colagem com procedimentos odontológicos: limpeza, clareamento e atendimento de emergência", links: UNIT_LIST.map((u) => ({ label: u.city, href: path.outros(u) })) },
   ],
   { title: "Tratamentos", sub: "Escolha o tratamento e a unidade mais perto de você." },
@@ -95,7 +93,6 @@ ${serviceCards(
   [
     { title: "Implantes e próteses dentárias", text: "Recupere a mastigação e o sorriso com implantes e próteses de alta qualidade.", image: "servico-implantes-e-proteses", href: path.implantes(u) },
     { title: "Aparelhos e alinhadores", text: "Alinhe os dentes e melhore a mordida com tratamentos ortodônticos personalizados para todas as idades.", image: "servico-aparelhos-e-alinhadores", href: path.aparelhos(u) },
-    { title: "Invisalign", text: "Alinhadores transparentes com planejamento digital 3D e simulação do novo sorriso.", image: "invisalign-paciente-4", href: path.invisalign(u), external: true, cta: "Conhecer o Invisalign" },
     { title: "Outros serviços", text: "Clínica geral completa, da prevenção às emergências.", image: "servico-outras-especialidades", href: path.outros(u), list: ["Limpeza e prevenção", "Tratamento de cáries e gengivas", "Procedimentos estéticos", "Cirurgia oral e canal", "Emergências dentárias"] },
   ],
   { title: `Nossos serviços em ${u.city}`, sub: "Uma ampla gama de tratamentos odontológicos para cuidar da sua saúde bucal." },
@@ -256,8 +253,8 @@ ${smileStrip(
 )}
 ${band({
   title: "Quer um tratamento quase invisível?",
-  text: `Conheça o Invisalign na Brito Odontologia de ${u.city}: alinhadores transparentes, planejamento digital 3D e simulação do novo sorriso antes de começar.`,
-  actions: btn("Conhecer o Invisalign", path.invisalign(u), "gold", { icon: "arrow", external: true }),
+  text: `A unidade de ${u.city} também faz o tratamento com Invisalign: alinhadores transparentes, planejamento digital 3D e simulação do novo sorriso antes de começar.`,
+  actions: btn("Agendar avaliação", "#contato", "gold", { icon: "calendar" }),
   image: "invisalign-paciente-vinicius",
   alt: "Paciente com o kit Invisalign ao lado da Dra. Suzi Brito",
 })}
@@ -378,7 +375,6 @@ function notFound(): PageDef {
     ${UNIT_LIST.map((u) => `<li><a href="${path.unit(u)}">${icon("pin")}Unidade ${esc(u.city)}</a></li>`).join("")}
     ${UNIT_LIST.map((u) => `<li><a href="${path.implantes(u)}">${icon("tooth")}Implantes e próteses em ${esc(u.city)}</a></li>`).join("")}
     ${UNIT_LIST.map((u) => `<li><a href="${path.aparelhos(u)}">${icon("smile")}Aparelhos e alinhadores em ${esc(u.city)}</a></li>`).join("")}
-    <li><a href="${INVISALIGN_ORIGIN}/">${icon("aligner")}Invisalign</a></li>
   </ul>
 </div></section>`,
   };
@@ -412,7 +408,6 @@ ${UNIT_LIST.map(unitMd).join("\n\n")}
 - [Dentista em Poços de Caldas](${O}/pocos-de-caldas/)
 ${UNIT_LIST.map((u) => `- [Implantes e próteses em ${u.city}](${O}${path.implantes(u)})\n- [Aparelhos e alinhadores em ${u.city}](${O}${path.aparelhos(u)})\n- [Outros serviços em ${u.city}](${O}${path.outros(u)})`).join("\n")}
 - [Sobre nós](${O}/sobre-nos/): história, missão, visão e valores
-- [Invisalign na Brito Odontologia](${INVISALIGN_ORIGIN}/): site dedicado ao Invisalign
 
 ## Opcional
 - [Informações completas para IA](${O}/llms-full.txt)
@@ -446,7 +441,7 @@ ${UNIT_LIST.map(unitMd).join("\n\n")}
 - Implantes dentários: raízes artificiais de titânio; garantia de 10 anos; osseointegração de 3 a 6 meses antes da prótese definitiva.
 - Próteses dentárias personalizadas, incluindo prótese protocolo.
 - Aparelhos ortodônticos tradicionais (metálicos e cerâmicos).
-- Alinhadores invisíveis e Invisalign (tratamento geralmente de 6 a 18 meses; consultas a cada 4 a 8 semanas). Site dedicado: ${INVISALIGN_ORIGIN}/
+- Alinhadores invisíveis e Invisalign (tratamento geralmente de 6 a 18 meses; consultas a cada 4 a 8 semanas).
 ${SPECIALTIES.map((s) => `- ${s.name}: ${s.text}`).join("\n")}
 
 ## Sobre a Dra. Suzi Brito
@@ -500,7 +495,6 @@ export const site: SiteDef = {
         { label: "Implantes e próteses", href: path.implantes(UNITS.varginha) },
         { label: "Aparelhos e alinhadores", href: path.aparelhos(UNITS.varginha) },
         { label: "Outras especialidades", href: path.outros(UNITS.varginha) },
-        { label: "Invisalign", href: `${INVISALIGN_ORIGIN}/` },
         { label: "Sobre nós", href: "/sobre-nos/" },
       ],
     },

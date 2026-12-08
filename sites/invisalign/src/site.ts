@@ -2,7 +2,7 @@ import { html, esc } from "../../../shared/templates/html.ts";
 import { btn, waBtn, hero, pageHero, unitCards, pillars, doctorBand, reviews, faq, contact, unitInfo, mosaic, facts, unitFacts, head, smileStrip } from "../../../shared/templates/components.ts";
 import { benefits, split, compare, process, mvv } from "../../../shared/templates/blocks.ts";
 import { icon } from "../../../shared/templates/icons.ts";
-import { MAIN_ORIGIN, INVISALIGN_ORIGIN, UNITS, UNIT_LIST, BRAND, DOCTOR, type Unit } from "../../../shared/data/business.ts";
+import { INVISALIGN_ORIGIN, UNITS, UNIT_LIST, BRAND, DOCTOR, type Unit } from "../../../shared/data/business.ts";
 import { INVISALIGN_REVIEWS, FAQ_INVISALIGN, INVISALIGN_PILLARS, PILLARS } from "../../../shared/data/content.ts";
 import { privacyHtml, termsHtml } from "../../../shared/data/legal.ts";
 import { clearIntro } from "./blocks.ts";
@@ -168,7 +168,6 @@ ${pageHero("Sobre a Brito Odontologia", "Conheça nossa história, nossa equipe 
       <p>A Brito Odontologia nasceu do sonho da Dra. Suzi Brito de oferecer tratamentos odontológicos de excelência, combinando tecnologia avançada, atendimento humanizado e resultados excepcionais.</p>
       <p>Fundada há mais de 20 anos, a clínica começou com uma pequena unidade em Varginha e, graças à confiança dos pacientes e ao compromisso com a qualidade, expandiu para Poços de Caldas, tornando-se referência em odontologia no Sul de Minas Gerais.</p>
       <p>Ao longo dos anos, investimos constantemente em capacitação profissional, equipamentos modernos e instalações confortáveis, como o escaneamento digital 3D usado no planejamento do Invisalign.</p>
-      <p>${btn("Conheça todos os tratamentos", `${MAIN_ORIGIN}/`, "ghost", { icon: "arrow" })}</p>
     </div>
     ${mosaic([
       { image: "clinica-varginha-entrada", alt: "Entrada da unidade de Varginha" },
@@ -223,7 +222,6 @@ function notFound(): PageDef {
   <ul class="lost-links">
     <li><a href="/">${icon("arrow")}Invisalign: página inicial</a></li>
     ${UNIT_LIST.map((u) => `<li><a href="${cityPath(u)}">${icon("pin")}Invisalign em ${esc(u.city)}</a></li>`).join("")}
-    <li><a href="${MAIN_ORIGIN}/">${icon("tooth")}Brito Odontologia: todos os tratamentos</a></li>
   </ul>
 </div></section>`,
   };
@@ -241,7 +239,6 @@ ${UNIT_LIST.map((u) => `- ${u.name}: ${u.addressLine}. Telefone ${u.phone}. What
 - [Invisalign na Brito Odontologia](${O}/)
 ${UNIT_LIST.map((u) => `- [Invisalign em ${u.city}](${O}${cityPath(u)})`).join("\n")}
 - [Sobre nós](${O}/sobre-nos/)
-- [Site principal da Brito Odontologia](${MAIN_ORIGIN}/): implantes, próteses, aparelhos e clínica geral
 
 ## Opcional
 - [Informações completas para IA](${O}/llms-full.txt)
@@ -297,7 +294,6 @@ export const site: SiteDef = {
     { label: "Varginha", href: cityPath(UNITS.varginha) },
     { label: "Poços de Caldas", href: cityPath(UNITS.pocos) },
     { label: "Sobre nós", href: "/sobre-nos/" },
-    { label: "Outros tratamentos", href: `${MAIN_ORIGIN}/` },
   ],
   footerGroups: [
     {
@@ -306,7 +302,6 @@ export const site: SiteDef = {
         { label: "Invisalign em Varginha", href: cityPath(UNITS.varginha) },
         { label: "Invisalign em Poços de Caldas", href: cityPath(UNITS.pocos) },
         { label: "Sobre nós", href: "/sobre-nos/" },
-        { label: "Brito Odontologia", href: `${MAIN_ORIGIN}/` },
       ],
     },
   ],

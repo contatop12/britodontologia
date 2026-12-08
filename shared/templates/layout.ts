@@ -2,8 +2,8 @@ import { html, esc } from "./html.ts";
 import { picture, preloadImage, meta } from "./images.ts";
 import { SPRITE, icon } from "./icons.ts";
 import { mandala } from "./mandala.ts";
-import { BRAND, DOCTOR, UNITS, UNIT_LIST, waLink, MAIN_ORIGIN } from "../data/business.ts";
-import { organization, person, dentist, website, breadcrumbList } from "./schema.ts";
+import { BRAND, DOCTOR, UNITS, UNIT_LIST, waLink } from "../data/business.ts";
+import { organization, person, dentist, website, breadcrumbList, orgId, unitId } from "./schema.ts";
 import type { SiteDef, PageDef, NavItem } from "./site.ts";
 
 export interface RenderAssets {
@@ -134,7 +134,7 @@ export function renderPage(site: SiteDef, page: PageDef, a: RenderAssets): strin
       description: page.description,
       inLanguage: "pt-BR",
       isPartOf: { "@id": `${site.origin}/#website` },
-      about: unit ? { "@id": `${MAIN_ORIGIN}/${unit.citySlug}/#dentist` } : { "@id": `${MAIN_ORIGIN}/#organization` },
+      about: unit ? { "@id": unitId(unit) } : { "@id": orgId() },
       primaryImageOfPage: { "@type": "ImageObject", url: ogUrl, width: 1200, height: 630 },
       dateModified: a.buildDate,
       ...(crumbs.length > 1 ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),

@@ -14,6 +14,7 @@ import { setManifest, usedImages, startPage, pageImages, meta } from "../shared/
 import { renderPage } from "../shared/templates/layout.ts";
 import { mandalaIcon } from "../shared/templates/mandala.ts";
 import { ASSETS, type SiteDef } from "../shared/templates/site.ts";
+import { setSchemaOrigin } from "../shared/templates/schema.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const siteId = process.argv[2];
@@ -85,6 +86,7 @@ if (existsSync(mod3d)) {
 }
 
 /* 3. pages */
+setSchemaOrigin(site.origin, site.id === "invisalign" ? (u) => `/${u.citySlug}-invisalign/` : (u) => `/${u.citySlug}/`);
 const sitemapEntries: { loc: string; priority: number; changefreq: string; images: string[] }[] = [];
 for (const page of site.pages) {
   startPage();
