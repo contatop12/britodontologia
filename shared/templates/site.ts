@@ -30,6 +30,9 @@ export interface PageDef {
   noindex?: boolean;
 }
 
+/** URLs with content hashes, filled by the build before pages render (e.g. 3D module, models). */
+export const ASSETS: Record<string, string> = {};
+
 export interface SiteDef {
   id: "main" | "invisalign";
   origin: string;
@@ -47,4 +50,6 @@ export interface SiteDef {
   llmsFull: () => string;
   /** Default WhatsApp message per unit. */
   waText?: (u: Unit) => string;
+  /** Font files to preload (paths under /fonts/). Defaults to Marcellus + Montserrat. */
+  fonts?: string[];
 }

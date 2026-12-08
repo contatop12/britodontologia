@@ -13,7 +13,7 @@ import { buildImages, ogImage, CACHE_DIR } from "./images.ts";
 import { setManifest, usedImages, startPage, pageImages, meta } from "../shared/templates/images.ts";
 import { renderPage } from "../shared/templates/layout.ts";
 import { mandalaIcon } from "../shared/templates/mandala.ts";
-import type { SiteDef } from "../shared/templates/site.ts";
+import { ASSETS, type SiteDef } from "../shared/templates/site.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const siteId = process.argv[2];
@@ -43,8 +43,13 @@ setManifest(manifest);
 
 /* 2. CSS + JS */
 const TARGET = ["chrome109", "edge109", "firefox115", "safari15.4"];
+const themeCss = join(ROOT, "sites", site.id, "src/theme.css");
 const css = await build({
-  entryPoints: [join(ROOT, "shared/styles/main.css")],
+  stdin: {
+    contents: `@import "./shared/styles/main.css";${existsSync(themeCss) ? `\n@import "./sites/${site.id}/src/theme.css";` : ""}`,
+    resolveDir: ROOT,
+    loader: "css",
+  },
   bundle: true,
   minify: true,
   write: false,
@@ -65,6 +70,19 @@ const js = await build({
 const jsText = js.outputFiles[0]!.text;
 const jsPath = `/assets/app.${hash(jsText)}.js`;
 await out(jsPath, jsText);
+
+/* 2b. site-only modules (loaded on demand) and 3D models */
+const mod3d = join(ROOT, "sites", site.id, "src/client/aligner3d.ts");
+if (existsSync(mod3d)) {
+  const m = await build({ entryPoints: [mod3d], bundle: true, minify: true, format: "esm", write: false, target: TARGET, logLevel: "warning", legalComments: "none" });
+  const text = m.outputFiles[0]!.text;
+  ASSETS.aligner3d = `/assets/aligner3d.${hash(text)}.js`;
+  await out(ASSETS.aligner3d, text);
+  const glb = await readFile(join(ROOT, "assets/3d/alinhador-invisalign.glb"));
+  ASSETS.alignerModel = `/3d/alinhador-invisalign.${hash(glb)}.glb`;
+  await out(ASSETS.alignerModel, glb);
+  console.log(`  3D: módulo ${(Buffer.byteLength(text) / 1024).toFixed(1)} KB, modelo ${(glb.length / 1024).toFixed(1)} KB`);
+}
 
 /* 3. pages */
 const sitemapEntries: { loc: string; priority: number; changefreq: string; images: string[] }[] = [];
@@ -102,6 +120,7 @@ for (const n of ogNames) await ogImage(n, join(DIST, "og", `${n}.jpg`));
 await mkdir(join(DIST, "fonts"), { recursive: true });
 await copyFile(join(ROOT, "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2"), join(DIST, "fonts/montserrat-latin-wght-normal.woff2"));
 await copyFile(join(ROOT, "node_modules/@fontsource/marcellus/files/marcellus-latin-400-normal.woff2"), join(DIST, "fonts/marcellus-latin-400-normal.woff2"));
+if (site.id === "invisalign") await copyFile(join(ROOT, "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2"), join(DIST, "fonts/bricolage-grotesque-latin-wght-normal.woff2"));
 
 /* 7. icons + manifest */
 const iconSvg = mandalaIcon();
@@ -220,6 +239,10 @@ await out(
 
 /img/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/3d/*
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: model/gltf-binary
 
 /og/*
   Cache-Control: public, max-age=604800

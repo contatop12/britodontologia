@@ -1,0 +1,367 @@
+/* ==========================================================================
+   Invisalign | Brito Odontologia: tema "Clear"
+   Aplicado só ao site invisalign, por cima dos estilos compartilhados.
+   Petróleo profundo + água + reflexos lilás (a cor da luz atravessando o
+   plástico do alinhador), tipografia grotesca contemporânea e cantos de
+   "bandeja" no lugar dos arcos e da mandala do site principal.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Bricolage Grotesque Variable";
+  src: url("/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --ink: #102f3b;
+  --slate: #2b5361;
+  --slate-2: #567886;
+  --muted: #4a6772;
+  --gold: #22a6b3;
+  --gold-ink: #0b6e7b;
+  --gold-soft: #d2eff2;
+  --enamel: #eaf4f6;
+  --enamel-2: #dbeef1;
+  --line: #cde2e7;
+  --cacao: #0c2a35;
+  --cacao-2: #143a47;
+  --petrol: #0c2a35;
+  --aqua: #22a6b3;
+  --aqua-bright: #6fdbe4;
+  --lilac: #c9c3f2;
+  --f-display: "Bricolage Grotesque Variable", "Segoe UI", system-ui, sans-serif;
+  --r-m: 22px;
+  --arch: var(--r-l);
+  --shadow: 0 1px 2px rgb(12 42 53 / 0.06), 0 18px 40px -18px rgb(12 42 53 / 0.3);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 620;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+h3,
+h4 {
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* O filete dourado vira o contorno de uma bandeja: o próprio alinhador. */
+.gold-rule {
+  width: 46px;
+  height: 14px;
+  border: 2px solid var(--gold);
+  border-top-color: transparent;
+  border-radius: 0 0 999px 999px;
+  background: none;
+}
+
+/* Sem mandala neste site. */
+svg.mandala {
+  display: none;
+}
+
+/* ---------- Hero (páginas internas) em petróleo ---------- */
+.hero {
+  background:
+    radial-gradient(70% 90% at 82% 20%, rgb(34 166 179 / 0.28), transparent 62%),
+    radial-gradient(50% 60% at 8% 100%, rgb(201 195 242 / 0.14), transparent 70%),
+    var(--petrol);
+  color: #cfe2e7;
+}
+.hero h1 {
+  color: #fff;
+}
+.hero-lead,
+.hero-facts,
+.hero-note {
+  color: #b9d2d9;
+}
+.hero-lead strong,
+.hero-facts strong {
+  color: #fff;
+}
+.hero-facts .ic,
+.hero-note .ic {
+  color: var(--aqua-bright);
+}
+.hero .crumbs,
+.hero .crumbs a {
+  color: #9fbfc8;
+}
+.hero-visual--cutout::before {
+  content: "";
+  position: absolute;
+  inset: 8% 4% 0;
+  border-radius: var(--r-l) var(--r-l) 0 0;
+  background:
+    radial-gradient(60% 55% at 50% 35%, rgb(111 219 228 / 0.35), transparent 70%),
+    linear-gradient(160deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02));
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+.hero-badge,
+.hero .hero-card {
+  background: rgb(255 255 255 / 0.94);
+}
+
+/* Botões sobre fundo escuro */
+.on-dark .btn--ghost,
+.hero .btn--ghost {
+  --fg: #fff;
+  --bd: rgb(255 255 255 / 0.38);
+}
+.on-dark .btn:not(.btn--gold):not(.btn--ghost):not(.btn--wa),
+.hero .btn:not(.btn--gold):not(.btn--ghost):not(.btn--wa) {
+  --bg: var(--aqua);
+  --fg: var(--petrol);
+  --bd: var(--aqua);
+}
+.on-dark .btn:hover,
+.hero .btn:hover {
+  color: var(--petrol);
+}
+.on-dark .btn::before,
+.hero .btn::before {
+  background: #fff;
+}
+
+/* ==========================================================================
+   Clear: hero + história conduzida pela rolagem com o alinhador em 3D
+   ========================================================================== */
+.clear {
+  position: relative;
+  color: #c4dbe1;
+  background:
+    radial-gradient(60% 50% at 78% 12%, rgb(34 166 179 / 0.3), transparent 65%),
+    radial-gradient(45% 40% at 70% 60%, rgb(201 195 242 / 0.12), transparent 70%),
+    linear-gradient(180deg, var(--petrol) 0%, #0a2430 100%);
+  overflow: clip;
+}
+.clear h1,
+.clear h2,
+.clear h3 {
+  color: #fff;
+}
+.clear-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--s-6);
+}
+.clear-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--s-6) var(--s-5);
+}
+.clear-hero h1 {
+  font-size: clamp(2.9rem, 1.4rem + 6.2vw, 6.6rem);
+  max-width: 9ch;
+  margin-bottom: 0.3em;
+}
+.clear-lead {
+  font-size: var(--step-1);
+  line-height: 1.55;
+  max-width: 30em;
+  margin-bottom: var(--s-5);
+}
+.clear-lead strong {
+  color: #fff;
+  font-weight: 600;
+}
+.clear-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.clear-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: var(--s-5) 0 0;
+}
+.clear-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.05);
+  font-size: 0.9rem;
+}
+.clear-facts strong {
+  color: #fff;
+  font-weight: 600;
+}
+.clear-facts .ic {
+  color: var(--aqua-bright);
+}
+
+/* Palco 3D */
+.clear-stage {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 58svh;
+  margin-inline: calc(var(--gutter) * -1);
+  pointer-events: none;
+}
+.clear-canvas,
+.clear-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.clear-canvas {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out);
+}
+.clear-poster {
+  display: grid;
+  place-items: center;
+  transition: opacity 0.6s var(--ease-out);
+}
+.clear-poster img {
+  width: min(88%, 620px);
+  height: auto;
+  background: none;
+}
+.clear.is-live .clear-canvas {
+  opacity: 1;
+}
+.clear.is-live .clear-poster {
+  opacity: 0;
+}
+.clear-hud {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: var(--s-4);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: #8fb2bc;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+.clear.is-live .clear-hud {
+  opacity: 1;
+}
+.clear-count {
+  font-family: var(--f-display);
+  font-size: 0.95rem;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.clear-count b {
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  color: var(--aqua-bright);
+}
+
+/* Etapas */
+.clear-steps-head {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--s-6);
+}
+.clear-steps-head h2 {
+  font-size: var(--step-3);
+  margin: 0;
+}
+.clear-steps {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--s-7);
+}
+.clear-step {
+  min-height: 78svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: var(--s-5);
+}
+.clear-step-card {
+  padding: var(--s-4);
+  border-radius: var(--r-l);
+  background: rgb(10 36 48 / 0.94);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out);
+}
+.clear-step-n {
+  display: block;
+  font-family: var(--f-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--aqua-bright);
+  margin-bottom: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.clear-step h3 {
+  font-size: var(--step-2);
+  margin-bottom: 0.35em;
+}
+.clear-step p {
+  margin: 0;
+  line-height: 1.6;
+}
+.clear-step-card > * {
+  transition: opacity 0.5s var(--ease-out);
+}
+.clear.is-live .clear-step:not(.is-active) .clear-step-card > * {
+  opacity: 0.4;
+}
+
+@media (min-width: 960px) {
+  .clear-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  .clear-grid > * {
+    grid-column: 1;
+  }
+  .clear-stage {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    height: 100svh;
+    margin: 0 calc(var(--gutter) * -1) 0 0;
+  }
+  .clear-hero {
+    min-height: calc(100svh - var(--header-h));
+    padding-block: var(--s-6);
+  }
+  .clear-step {
+    min-height: 92svh;
+    justify-content: center;
+  }
+  .clear-step-card {
+    padding: var(--s-5);
+    background: rgb(255 255 255 / 0.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clear-step {
+    min-height: 0;
+  }
+}

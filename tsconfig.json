@@ -15,5 +15,5 @@
     "isolatedModules": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["scripts/**/*.ts", "shared/templates/**/*.ts", "shared/data/**/*.ts", "shared/client/**/*.ts", "sites/*/src/site.ts"]
+  "include": ["scripts/**/*.ts", "shared/templates/**/*.ts", "shared/data/**/*.ts", "shared/client/**/*.ts", "sites/*/src/site.ts", "sites/*/src/blocks.ts", "sites/*/src/client/**/*.ts"]
 }

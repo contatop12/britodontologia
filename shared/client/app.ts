@@ -117,6 +117,41 @@ function initCounters(): void {
   els.forEach((el) => io.observe(el));
 }
 
+/* ---------------- On-demand feature modules (e.g. the Invisalign 3D stage) ---------------- */
+function initModules(): void {
+  const els = $$("[data-module]");
+  // Reduced motion is handled inside each module (the 3D stage switches to still poses).
+  if (!els.length || !("WebGL2RenderingContext" in window)) return;
+  const start = () => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          io.unobserve(e.target);
+          const el = e.target as HTMLElement;
+          import(el.dataset.module ?? "")
+            .then((m: { mount: (el: HTMLElement) => Promise<void> }) => m.mount(el))
+            .catch((err) => console.warn("module", err));
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+  };
+  // Never compete with the first paint: start after load (or 2.5 s at most).
+  let started = false;
+  const go = () => {
+    if (started) return;
+    started = true;
+    start();
+  };
+  if (document.readyState === "complete") setTimeout(go, 0);
+  else {
+    window.addEventListener("load", () => setTimeout(go, 0), { once: true });
+    setTimeout(go, 2500);
+  }
+}
+
 /* ---------------- Reading progress (fallback where CSS scroll timelines are missing) ---------------- */
 function initScrollProgress(): void {
   const bar = $(".scroll-progress");
@@ -407,6 +442,7 @@ function boot(): void {
   initReveal();
   initCounters();
   initScrollProgress();
+  initModules();
   initScrollFx();
   initCarousels();
   initUnits();

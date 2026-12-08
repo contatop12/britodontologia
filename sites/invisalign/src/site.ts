@@ -5,6 +5,7 @@ import { icon } from "../../../shared/templates/icons.ts";
 import { MAIN_ORIGIN, INVISALIGN_ORIGIN, UNITS, UNIT_LIST, BRAND, DOCTOR, type Unit } from "../../../shared/data/business.ts";
 import { INVISALIGN_REVIEWS, FAQ_INVISALIGN, INVISALIGN_PILLARS, PILLARS } from "../../../shared/data/content.ts";
 import { privacyHtml, termsHtml } from "../../../shared/data/legal.ts";
+import { clearIntro } from "./blocks.ts";
 import { faqPage, service } from "../../../shared/templates/schema.ts";
 import type { SiteDef, PageDef } from "../../../shared/templates/site.ts";
 
@@ -76,29 +77,32 @@ function home(): PageDef {
     name: "Início",
     title: "Invisalign em Varginha e Poços de Caldas | Brito Odontologia",
     description: "Invisalign na Brito Odontologia: alinhadores transparentes com planejamento digital 3D em Varginha e Poços de Caldas (MG). Mais de 20 anos de experiência. Agende sua avaliação.",
-    lcp: { image: "dra-suzi-brito-invisalign", sizes: "(min-width: 960px) 44vw, 88vw", max: 1280 },
     ogImage: "invisalign-paciente-4",
     pageType: "MedicalWebPage",
     priority: 1,
     schema: () => [service(O, "/", "Invisalign", "Tratamento ortodôntico com alinhadores transparentes Invisalign, com escaneamento digital 3D e acompanhamento da Dra. Suzi Brito.", undefined, { category: "Ortodontia" }), faqPage(O, "/", FAQ_INVISALIGN)],
     body: () => html`
-${hero({
+${clearIntro({
   title: "Invisalign na Brito Odontologia",
-  lead: "Sorria com confiança com o alinhador transparente mais avançado do mundo. Tratamentos personalizados com tecnologia de ponta no Sul de Minas Gerais.",
-  actions: btn("Escolher a unidade", "#unidades", "primary", { icon: "pin" }) + btn("Fale conosco", "#contato", "ghost", { icon: "whatsapp", attrs: { "data-open-units": "" } }),
+  lead: "Alinhe os dentes com o alinhador transparente mais avançado do mundo, sem que ninguém perceba. <strong>Planejamento digital 3D</strong> e acompanhamento da Dra. Suzi Brito em Varginha e Poços de Caldas.",
+  actions: btn("Agendar avaliação", "#contato", "primary", { icon: "calendar" }) + btn("Falar no WhatsApp", "#contato", "ghost", { icon: "whatsapp", attrs: { "data-open-units": "" } }),
   facts: [
     { icon: "scan", text: "<strong>Escaneamento 3D</strong> sem moldes" },
     { icon: "calendar", text: "<strong>20+ anos</strong> de experiência" },
     { icon: "star", text: "<strong>Nota 5,0</strong> nas avaliações" },
   ],
-  visual: "doctor-invisalign",
-  note: true,
+  stepsTitle: "Como funciona o tratamento",
+  steps: [
+    { title: "Avaliação do seu sorriso", text: "Dentes tortos, apinhados, com espaços, mordida cruzada ou sobremordida: tudo começa com uma consulta completa com a Dra. Suzi Brito, que entende o seu caso e as suas expectativas." },
+    { title: "Escaneamento 3D, sem moldes", text: "O scanner digital cria em minutos um modelo preciso dos seus dentes, sem a massa de moldagem. Com ele, você já vê uma prévia do resultado antes de começar." },
+    { title: "Uma sequência de alinhadores", text: "Cada alinhador é fabricado sob medida e move os dentes um pouco. Você troca de alinhador a cada duas semanas, seguindo o plano feito para o seu caso." },
+    { title: "Sorriso alinhado", text: "Consultas regulares acompanham cada etapa até o resultado final, com alinhadores praticamente invisíveis no dia a dia e removíveis para comer e escovar." },
+  ],
 })}
-${unitCards({ hrefs: unitHrefs, sub: "Faça seu Invisalign em Varginha ou em Poços de Caldas." })}
-${pillars(INVISALIGN_PILLARS, { title: "Por que escolher o Invisalign com a Brito Odontologia?", quote: "Planejamento digital, acompanhamento próximo e um sorriso alinhado sem que ninguém perceba o tratamento.", tone: "section--enamel" })}
-${WHAT_IS()}
 ${COMPARE()}
-${PROCESS()}
+${unitCards({ hrefs: unitHrefs, sub: "Faça seu Invisalign em Varginha ou em Poços de Caldas." })}
+${WHAT_IS()}
+${pillars(INVISALIGN_PILLARS, { title: "Por que escolher o Invisalign com a Brito Odontologia?", quote: "Planejamento digital, acompanhamento próximo e um sorriso alinhado sem que ninguém perceba o tratamento.", tone: "section--enamel" })}
 ${GALLERY()}
 ${doctorBand()}
 ${reviews(INVISALIGN_REVIEWS)}
@@ -283,7 +287,8 @@ export const site: SiteDef = {
   name: "Invisalign | Brito Odontologia",
   shortName: "Invisalign Brito",
   description: "Invisalign em Varginha e Poços de Caldas (MG) com a Brito Odontologia.",
-  themeColor: "#1f3a4a",
+  themeColor: "#0c2a35",
+  fonts: ["bricolage-grotesque-latin-wght-normal.woff2", "montserrat-latin-wght-normal.woff2"],
   ogImage: "invisalign-paciente-4",
   cta: { label: "Agendar avaliação", href: "/#contato" },
   waText,
