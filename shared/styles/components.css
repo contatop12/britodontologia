@@ -2448,6 +2448,67 @@ html:not(.js) .process-fill {
   }
 }
 
+/* ============ Aviso de cookies: barra compacta; o FAB sobe enquanto ela estiver aberta ============ */
+.consent {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 70;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.25rem;
+  padding: 0.7rem var(--gutter) max(0.7rem, env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 30px -14px rgb(0 0 0 / 0.3);
+  font-size: var(--step--1);
+  line-height: 1.45;
+}
+.consent[hidden] {
+  display: none;
+}
+.consent p {
+  margin: 0;
+  max-width: 64ch;
+}
+.consent p a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.consent-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+.consent-btns .btn {
+  min-height: 44px;
+}
+.consent-no {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--step--1);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.consent-no:hover {
+  color: var(--ink);
+}
+.consent-no:focus-visible {
+  outline: 2px solid var(--gold-ink);
+  outline-offset: 2px;
+}
+.has-consent .wa-fab {
+  bottom: calc(var(--consent-h, 0px) + 0.75rem);
+}
+
 /* ============ WhatsApp FAB + dialog ============ */
 .wa-fab {
   position: fixed;

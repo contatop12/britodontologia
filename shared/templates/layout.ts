@@ -201,6 +201,10 @@ ${body}
 ${footer(site)}
 <button type="button" class="wa-fab" data-open-units${unit ? ` data-unit-wa="${esc(waLink(unit, site.waText?.(unit)))}"` : ""} aria-label="Falar no WhatsApp">${icon("whatsapp")}<span class="wa-fab-label">Agendar pelo WhatsApp</span></button>
 ${unitDialog(site)}
+<div class="consent" data-consent hidden role="region" aria-label="Aviso de cookies">
+  <p>Usamos cookies para melhorar sua experiência e medir o desempenho do site. <a href="/politicas-de-privacidade/">Política de Privacidade</a>.</p>
+  <div class="consent-btns"><button type="button" class="consent-no" data-consent-no>Não quero</button><button type="button" class="btn btn--sm" data-consent-yes>Entendi</button></div>
+</div>
 </body>
 </html>`;
 }

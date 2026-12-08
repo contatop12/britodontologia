@@ -14,7 +14,23 @@ const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = docu
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const CONSENT_KEY = "brito-consent";
+
+/** Escolha guardada ("yes" | "no"); vale 12 meses (localStorage, com cookie próprio como reserva). */
+function readChoice(): "yes" | "no" | null {
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem(CONSENT_KEY);
+  } catch {
+    /* storage blocked */
+  }
+  raw ??= document.cookie.split("; ").find((c) => c.startsWith(`${CONSENT_KEY}=`))?.slice(CONSENT_KEY.length + 1) ?? null;
+  const [v, until] = (raw ?? "").split("|");
+  return (v === "yes" || v === "no") && Number(until) > Date.now() ? v : null;
+}
+
 function track(event: string, data: DL = {}): void {
+  if (readChoice() === "no") return;
   (window.dataLayer ||= []).push({ event, ...data });
 }
 
@@ -417,23 +433,71 @@ function initPrefetch(): void {
   );
 }
 
-/* ---------------- Google Tag Manager (deferred until interaction) ---------------- */
-function initGtm(): void {
+/* ---------------- Tags de medição + aviso de cookies ---------------- */
+const TRACK_COOKIES = /^(_ga.*|_gid|_gat.*|_gcl_.*|_fbp|_fbc|_clck|_clsk)$/;
+type Fn = (...a: unknown[]) => void;
+
+/** Apaga os cookies de medição no domínio atual e nos domínios pai. */
+function clearTrackingCookies(): void {
+  const parts = location.hostname.split(".");
+  const hosts = [location.hostname, ...parts.slice(1, -1).map((_, i) => parts.slice(i + 1).join("."))].filter((h) => h.includes("."));
+  for (const c of document.cookie.split("; ")) {
+    const name = c.split("=")[0]!;
+    if (!TRACK_COOKIES.test(name)) continue;
+    const base = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+    document.cookie = base;
+    for (const h of hosts) document.cookie = `${base}; domain=${h}`;
+  }
+}
+
+/** A medição roda desde o primeiro carregamento (consentimento padrão "granted"); quem já recusou não carrega as tags. */
+function initTags(): void {
   const id = document.body.dataset.gtm;
-  if (!id) return;
-  let loaded = false;
-  const load = () => {
-    if (loaded) return;
-    loaded = true;
-    window.dataLayer ||= [];
-    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
-    document.head.appendChild(s);
+  if (!id || readChoice() === "no") return;
+  const w = window as unknown as { dataLayer: unknown[]; gtag: Fn };
+  w.dataLayer ||= [];
+  w.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    w.dataLayer.push(arguments);
   };
-  ["pointerdown", "keydown", "scroll", "touchstart"].forEach((ev) => window.addEventListener(ev, load, { once: true, passive: true }));
-  setTimeout(load, 4500);
+  w.gtag("consent", "default", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
+  w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
+  document.head.appendChild(s);
+}
+
+function initConsent(): void {
+  const box = $<HTMLElement>("[data-consent]");
+  if (!box) return;
+  const fit = () => document.documentElement.style.setProperty("--consent-h", box.hidden ? "0px" : `${box.offsetHeight}px`);
+  const show = (on: boolean) => {
+    box.hidden = !on;
+    document.body.classList.toggle("has-consent", on);
+    fit();
+  };
+  const save = (v: "yes" | "no") => {
+    const until = Date.now() + 365 * 864e5;
+    try {
+      localStorage.setItem(CONSENT_KEY, `${v}|${until}`);
+    } catch {
+      /* storage blocked */
+    }
+    document.cookie = `${CONSENT_KEY}=${v}|${until}; max-age=${365 * 86400}; path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+    show(false);
+  };
+  if (!readChoice()) show(true);
+  window.addEventListener("resize", fit, { passive: true });
+  $("[data-consent-yes]", box)?.addEventListener("click", () => save("yes"));
+  $("[data-consent-no]", box)?.addEventListener("click", () => {
+    const w = window as unknown as { gtag?: Fn; fbq?: Fn; clarity?: Fn };
+    w.gtag?.("consent", "update", { ad_storage: "denied", analytics_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+    w.fbq?.("consent", "revoke");
+    w.clarity?.("consent", false);
+    clearTrackingCookies();
+    save("no");
+  });
 }
 
 /* ---------------- Attribution (UTMs, click ids, landing, referrer) ---------------- */
@@ -485,7 +549,8 @@ function boot(): void {
   initTx();
   initCompare();
   initPrefetch();
-  initGtm();
+  initTags();
+  initConsent();
   document.documentElement.classList.add("is-ready");
 }
 

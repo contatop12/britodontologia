@@ -16,7 +16,7 @@ export function privacyHtml(siteName: string, updated: string): string {
 <h2>Por quanto tempo guardamos</h2>
 <p>Mantemos as informações apenas pelo tempo necessário para prestar o serviço solicitado ou cumprir obrigações legais. Enquanto armazenados, protegemos os dados com meios comercialmente aceitáveis para evitar perdas e roubos, bem como acesso, divulgação, cópia, uso ou modificação não autorizados.</p>
 <h2>Cookies</h2>
-<p>Usamos cookies para entender como o site é utilizado e melhorar a experiência. Você pode bloquear ou apagar cookies nas configurações do seu navegador; algumas funcionalidades podem deixar de funcionar como esperado.</p>
+<p>Usamos cookies para entender como o site é utilizado e melhorar a experiência. A medição começa quando você entra no site. Se você tocar em “Não quero” no aviso de cookies, a medição é interrompida, os cookies de medição são apagados e as ferramentas de medição não são carregadas nas próximas visitas. A escolha fica guardada por 12 meses. Você também pode bloquear ou apagar cookies nas configurações do seu navegador; algumas funcionalidades podem deixar de funcionar como esperado.</p>
 <h2>Links externos</h2>
 <p>O nosso site pode ter links para sites externos que não são operados por nós (como WhatsApp, Google Maps e redes sociais). Não temos controle sobre o conteúdo e as práticas desses sites e não nos responsabilizamos por suas respectivas políticas de privacidade.</p>
 <h2>Seus direitos</h2>
