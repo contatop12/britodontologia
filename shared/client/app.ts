@@ -117,6 +117,28 @@ function initCounters(): void {
   els.forEach((el) => io.observe(el));
 }
 
+/* ---------------- Reading progress (fallback where CSS scroll timelines are missing) ---------------- */
+function initScrollProgress(): void {
+  const bar = $(".scroll-progress");
+  if (!bar || CSS.supports("animation-timeline: scroll()")) return;
+  const root = document.documentElement;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const max = root.scrollHeight - window.innerHeight;
+    bar.style.setProperty("--scroll", max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : "0");
+  };
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+  update();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+}
+
 /* ---------------- Scroll-linked effects (mandala rotation, process line) ---------------- */
 function initScrollFx(): void {
   if (reduced) return;
@@ -384,6 +406,7 @@ function boot(): void {
   initDrawer();
   initReveal();
   initCounters();
+  initScrollProgress();
   initScrollFx();
   initCarousels();
   initUnits();

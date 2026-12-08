@@ -191,6 +191,7 @@ ${site.gtm ? '<link rel="dns-prefetch" href="https://www.googletagmanager.com">'
 </head>
 <body${site.gtm ? ` data-gtm="${site.gtm}"` : ""}${unit ? ` data-unit="${unit.id}"` : ""}>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 ${SPRITE}
 ${header(site, page, ctaHref)}
 <main id="conteudo">
