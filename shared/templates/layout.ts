@@ -71,7 +71,7 @@ function footer(site: SiteDef): string {
   ${mandala({ className: "footer-mandala" })}
   <div class="wrap footer-top">
     <div class="footer-brand">
-      <p class="footer-name">Brito <span>odontologia</span></p>
+      ${picture("brito-odontologia-logo-claro", { alt: "Brito Odontologia", sizes: "(min-width: 1060px) 230px, 200px", max: 640, className: "footer-logo" })}
       <p>Há mais de 20 anos cuidando de sorrisos no Sul de Minas, em Varginha e Poços de Caldas.</p>
       <ul class="socials">
         <li><a href="${UNITS.varginha.instagram}" target="_blank" rel="noopener" aria-label="Instagram da unidade Varginha">${icon("instagram")}<span>Varginha</span></a></li>
