@@ -489,7 +489,6 @@ export const site: SiteDef = {
             { label: "Outras especialidades", href: path.outros(u) },
           ],
         })),
-        { title: "Alinhadores", links: [{ label: "Invisalign", href: `${INVISALIGN_ORIGIN}/`, note: "Site dedicado", external: false }] },
       ],
     },
     { label: "Sobre nós", href: "/sobre-nos/" },
