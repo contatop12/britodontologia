@@ -1,0 +1,25 @@
+{
+  // Worker: britodontologia.com.br
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "britodontologia",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  // Rode `npm run build:main` antes (os scripts deploy:/dev: do package.json já fazem isso).
+  "vars": { "SITE_ID": "main" }
+  // Domínio de produção: descomente quando for apontar o domínio para este Worker
+  // (substitui o site WordPress atual em britodontologia.com.br).
+  // "routes": [
+  //   { "pattern": "britodontologia.com.br", "custom_domain": true },
+  //   { "pattern": "www.britodontologia.com.br", "custom_domain": true }
+  // ]
+}

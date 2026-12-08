@@ -1,0 +1,24 @@
+{
+  // Worker: invisalign.britodontologia.com.br
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "britodontologia-invisalign",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  // Rode `npm run build:invisalign` antes (os scripts deploy:/dev: do package.json já fazem isso).
+  "vars": { "SITE_ID": "invisalign" }
+  // Domínio de produção: descomente quando for apontar o domínio para este Worker
+  // (substitui o site WordPress atual em invisalign.britodontologia.com.br).
+  // "routes": [
+  //   { "pattern": "invisalign.britodontologia.com.br", "custom_domain": true }
+  // ]
+}
