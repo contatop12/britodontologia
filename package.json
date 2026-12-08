@@ -1,0 +1,32 @@
+{
+  "name": "britodontologia-sites",
+  "private": true,
+  "type": "module",
+  "description": "Sites da Brito Odontologia (britodontologia.com.br e invisalign.britodontologia.com.br) em HTML, CSS e TypeScript para Cloudflare Workers.",
+  "scripts": {
+    "build": "tsx scripts/build.ts main && tsx scripts/build.ts invisalign",
+    "build:main": "tsx scripts/build.ts main",
+    "build:invisalign": "tsx scripts/build.ts invisalign",
+    "dev:main": "npm run build:main && wrangler dev -c sites/main/wrangler.jsonc --port 8791",
+    "dev:invisalign": "npm run build:invisalign && wrangler dev -c sites/invisalign/wrangler.jsonc --port 8792",
+    "deploy:main": "npm run build:main && wrangler deploy -c sites/main/wrangler.jsonc",
+    "deploy:invisalign": "npm run build:invisalign && wrangler deploy -c sites/invisalign/wrangler.jsonc",
+    "deploy": "npm run deploy:main && npm run deploy:invisalign",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.worker.json",
+    "check": "npm run typecheck && tsx scripts/check-links.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource/marcellus": "^5.3.1",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.0 || ^7.0.2",
+    "wrangler": "^4.171.1"
+  }
+}
