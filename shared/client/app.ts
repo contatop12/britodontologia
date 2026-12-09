@@ -3,6 +3,8 @@
  * Every feature is optional: the pages work without JavaScript.
  */
 
+import { telefoneBrasileiro } from "../worker/antispam.ts";
+
 type DL = Record<string, unknown>;
 declare global {
   interface Window {
@@ -333,14 +335,13 @@ function initForms(): void {
       const data = Object.fromEntries(fd.entries()) as Record<string, string>;
       let ok = true;
       const nome = (data.nome || "").trim();
-      const tel = (data.telefone || "").replace(/\D/g, "");
       setErr("nome", nome.length >= 3 ? "" : "Informe seu nome completo.");
-      setErr("telefone", tel.length >= 10 ? "" : "Informe um telefone com DDD, por exemplo (35) 99999-9999.");
+      setErr("telefone", telefoneBrasileiro(data.telefone || "") ? "" : "Informe um telefone com DDD, por exemplo (35) 99999-9999.");
       const email = (data.email || "").trim();
       setErr("email", !email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? "" : "Confira o e-mail: falta o @ ou o domínio.");
       setErr("unidade", data.unidade ? "" : "Escolha a unidade.");
       setErr("servico", data.servico ? "" : "Escolha o serviço de interesse.");
-      ok = nome.length >= 3 && tel.length >= 10 && !!data.unidade && !!data.servico && (!email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
+      ok = nome.length >= 3 && !!telefoneBrasileiro(data.telefone || "") && !!data.unidade && !!data.servico && (!email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
       if (!ok) {
         status.textContent = "Revise os campos destacados.";
         status.className = "form-status is-error";
